@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Início | Gestão de Vagas</title>
+    <link rel="stylesheet" th:href="@{/main.css}">
+</head>
+<body>
+<header><nav aria-label="Navegação principal"><a th:href="@{/}">Gestão de Vagas</a></nav></header>
+<main>
+    <h1>Gestão de Vagas</h1>
+    <p>Escolha sua área para entrar ou criar uma conta.</p>
+    <div class="areas">
+        <section class="card">
+            <h2>Candidato</h2>
+            <div class="actions">
+                <a class="button" th:href="@{/candidate/login}">Entrar como candidato</a>
+                <a th:href="@{/candidate/register}">Cadastrar candidato</a>
+            </div>
+        </section>
+        <section class="card">
+            <h2>Empresa</h2>
+            <div class="actions">
+                <a class="button" th:href="@{/company/login}">Entrar como empresa</a>
+                <a th:href="@{/company/register}">Cadastrar empresa</a>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

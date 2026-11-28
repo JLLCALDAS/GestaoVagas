@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f6fa; color: #172941; font: 1rem/1.55 system-ui, sans-serif; }
+header { background: #14263f; }
+nav, main { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+header a { display: inline-block; padding: 1rem 0; color: white; font-weight: 700; text-decoration: none; }
+main { padding-block: clamp(2rem, 7vw, 5rem); }
+.narrow { max-width: 35rem; }
+h1, h2 { margin: 0 0 .75rem; line-height: 1.15; }
+h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+.card { background: white; border: 1px solid #cbd6e2; border-radius: 1rem; padding: clamp(1.25rem, 4vw, 2rem); }
+form, .field { display: grid; gap: .5rem; }
+form { margin-top: 1.25rem; }
+label { font-weight: 650; }
+input, textarea { width: 100%; border: 1px solid #8191a6; border-radius: .4rem; padding: .65rem; margin-bottom: .5rem; font: inherit; color: inherit; }
+textarea { resize: vertical; }
+a { color: #075951; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+button, .button { width: fit-content; border: 0; border-radius: .4rem; background: #075951; color: white; padding: .65rem 1rem; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none; }
+:focus-visible { outline: 3px solid #b47906; outline-offset: 3px; }
+.error, .success { padding: .65rem .85rem; border-radius: .4rem; }
+.error { background: #fee9e6; color: #842419; }
+.success { background: #e4f4ec; color: #145639; }

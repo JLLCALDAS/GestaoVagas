@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastro | Gestão de Vagas</title>
+    <link rel="stylesheet" th:href="@{/main.css}">
+</head>
+<body>
+<header><nav aria-label="Navegação principal"><a th:href="@{/}">Gestão de Vagas</a></nav></header>
+<main class="narrow">
+    <section class="card">
+        <h1 th:text="${candidate ? 'Cadastro de candidato' : 'Cadastro de empresa'}">Cadastro</h1>
+        <p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+        <form method="post" th:action="@{/{account}/register(account=${account})}">
+            <input type="hidden" name="formToken" th:value="${formToken}">
+            <label for="name" th:text="${candidate ? 'Nome completo' : 'Nome da empresa'}">Nome</label>
+            <input id="name" name="name" th:autocomplete="${candidate ? 'name' : 'organization'}" th:value="${values?.get('name')}" required>
+            <label for="username">Usuário</label>
+            <input id="username" name="username" autocomplete="username" pattern="\S+" title="Use um nome de usuário sem espaços" th:value="${values?.get('username')}" required>
+            <label for="email">E-mail</label>
+            <input id="email" type="email" name="email" autocomplete="email" th:value="${values?.get('email')}" required>
+            <label for="password">Senha (6 a 50 caracteres)</label>
+            <input id="password" type="password" name="password" autocomplete="new-password" minlength="6" maxlength="50" required>
+            <label for="description">Descrição (opcional)</label>
+            <textarea id="description" name="description" rows="3" th:text="${values?.get('description')}"></textarea>
+            <div class="field" th:if="${candidate}">
+                <label for="curriculum">Currículo (opcional)</label>
+                <textarea id="curriculum" name="curriculum" rows="3" th:text="${values?.get('curriculum')}"></textarea>
+            </div>
+            <div class="field" th:unless="${candidate}">
+                <label for="website">Site da empresa (opcional)</label>
+                <input id="website" type="url" name="website" autocomplete="url" th:value="${values?.get('website')}">
+            </div>
+            <button type="submit">Criar conta</button>
+        </form>
+        <p>Já tem conta? <a th:href="@{/{account}/login(account=${account})}">Entrar</a></p>
+    </section>
+</main>
+</body>
+</html>

@@ -3,6 +3,7 @@ package br.com.jllcaldas.gestao_vagas.security;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -33,7 +34,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> {
                 auth.requestMatchers("/company/").permitAll()
                     .requestMatchers("/candidate/").permitAll()
-                    .requestMatchers("/company/auth/").permitAll()
+                    .requestMatchers(HttpMethod.POST, "/company/auth").permitAll()
                     .requestMatchers("/candidate/auth/").permitAll()
                     .requestMatchers(PERMIT_ALL_LIST).permitAll();                    
                 auth.anyRequest().authenticated();

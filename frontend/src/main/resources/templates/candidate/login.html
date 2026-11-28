@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar | Gestão de Vagas</title>
+    <link rel="stylesheet" th:href="@{/main.css}">
+</head>
+<body>
+<header><nav aria-label="Navegação principal"><a th:href="@{/}">Gestão de Vagas</a></nav></header>
+<main class="narrow">
+    <section class="card">
+        <h1 th:text="${candidate ? 'Entrar como candidato' : 'Entrar como empresa'}">Entrar</h1>
+        <p class="success" role="status" th:if="${success}" th:text="${success}"></p>
+        <p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+        <form method="post" th:action="@{/{account}/login(account=${account})}">
+            <input type="hidden" name="formToken" th:value="${formToken}">
+            <label for="username">Usuário</label>
+            <input id="username" name="username" autocomplete="username" th:value="${username}" required>
+            <label for="password">Senha</label>
+            <input id="password" type="password" name="password" autocomplete="current-password" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <p>Primeiro acesso? <a th:href="@{/{account}/register(account=${account})}">Criar conta</a></p>
+    </section>
+</main>
+</body>
+</html>
